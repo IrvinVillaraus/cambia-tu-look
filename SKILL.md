@@ -17,6 +17,8 @@ No se usan llaves: ElevenLabs entra por su conector en Claude.
 |---|---|
 | Revisar e instalar | `python3 scripts/doctor.py --fix` (en Windows: `python scripts\doctor.py --fix`) |
 | Cortar su video en tramos | `python3 scripts/tramos.py proyectos/<p>/crudo/<video> proyectos/<p>/tramos` |
+| Medir su cara | `PY scripts/rasgos.py describir <fotos de su cara>` (PY = `.venv/bin/python`; en Windows `.venv\Scripts\python.exe`) |
+| Comparar avatar contra ella | `PY scripts/rasgos.py comparar <foto real> <imagen generada>` |
 | Video final | `python3 scripts/armar.py proyectos/<p>` |
 
 ---
@@ -62,10 +64,11 @@ Corre `doctor.py --fix`. Por cada ❌ explícale en una línea qué es y resuél
 5. **Pídele sus 4 recursos**, uno por mensaje. Que los arrastre al chat o a `proyectos/<p>/crudo/`:
    1. Su video de 20 a 60 s: de frente, con buena luz, cara y torso visibles.
    2. Un audio de 1 a 2 min hablando natural, para clonar su voz. Puede ser una nota de voz.
-   3. **Fotos para su hoja de perfiles:**
-      - una de frente, del pecho para arriba;
-      - una de medio cuerpo o de cuerpo completo, donde se vea su complexión;
+   3. **Fotos para su avatar:**
+      - 2 de frente, arreglada como sale en sus videos, con el maquillaje y el peinado que le gustan;
+      - una de cuerpo completo, donde se vea su complexión;
       - con buena luz y sin lentes de sol.
+      Pregúntale si prefiere otro vestido para su avatar.
       Pregúntale también su estatura, su complexión y su edad. Son para que el avatar sea ella tal cual, sin adelgazarla ni hacerla más pequeña.
    4. El texto del cierre: unas 20 palabras, lo que su avatar dirá al final. Si no lo tiene, escríbanlo juntas con su tono.
 
@@ -91,12 +94,13 @@ Corre `doctor.py --fix`. Por cada ❌ explícale en una línea qué es y resuél
    - Sube su audio y crea la voz «<su nombre>».
    - Guarda el voice_id en `proyectos/voz.txt`.
    - Si ya existe, sáltalo.
-2. **Hoja de perfiles** (`references/flow.md`, «Hoja de perfiles»):
-   - Con su foto, Nano Banana en Flow arma una sola imagen vertical de 3×3 con 9 vistas de su cara: 3 expresiones de frente (seria, sonriendo y hablando) y 6 ángulos (tres cuartos, perfil y cabeza un poco abajo).
-   - Sale ya con la ropa del look que eligió.
-   - Enséñasela y espera su OK. Si no se parece, se repite; las imágenes no gastan créditos.
-   - Guárdala en `avatar/hoja-perfiles.png`.
-3. **Flow genera el avatar con la hoja como ingrediente** (`references/flow.md`, «Avatar»):
+2. **Retrato y hoja de perfiles** (`references/flow.md`, «Retrato medido» y «Hoja de perfiles»):
+   1. Mide su cara con `rasgos.py describir` en sus 2 fotos de frente.
+   2. Genera un **retrato de cerca** con esa descripción exacta.
+   3. Compáralo con `rasgos.py comparar` y corrige solo lo que salga ❌, hasta que salga ✅ o casi. Las imágenes no gastan créditos.
+   4. Enséñale el retrato junto a su foto y espera su OK. Debe gustarle cómo se ve.
+   5. Arma la hoja de 3×3 con el retrato para la cara y la foto de cuerpo para su complexión. Guárdala en `avatar/hoja-perfiles.png`.
+3. **Flow genera el avatar con el retrato y la hoja como ingredientes** (`references/flow.md`, «Avatar»):
    - Ella dice el texto del cierre, con el mismo look y fondo.
    - Descárgalo a `avatar/avatar-flow.mp4`.
 4. **Su voz en el avatar, con el conector de ElevenLabs:**

@@ -38,8 +38,17 @@ El selector de archivos de la computadora no se puede usar desde aquí. Haz esto
 8. **Descarga:** ícono de descarga arriba → «720p, tamaño original». El archivo cae en Descargas como `<nombre>_xxxx.mp4`; muévelo a `flow/tramo-NN.mp4`.
 9. **Tramo siguiente:** vuelve al proyecto (flecha ←) y repite con el siguiente tramo.
 
+## Retrato medido (primero, para que la cara sea ella)
+En una hoja de 9 fotos cada cara sale chiquita y Flow la cambia. Por eso primero se hace un retrato de cerca.
+1. Imagen · Nano Banana Pro · 9:16. Agrega sus 2 fotos de frente.
+2. Prompt:
+
+   > Retrato fotorrealista de estudio, de los hombros para arriba, de frente, de EXACTAMENTE esta misma mujer de las fotos (cópiala tal cual, sin embellecerla). {DESCRIPCIÓN de rasgos.py}. {Maquillaje y peinado como en sus fotos}. Sonriendo. Fondo gris claro liso, luz suave.
+
+3. Descárgalo en 2K y compáralo con `rasgos.py comparar`. Si algo sale ❌, edítalo con «¿Qué quieres cambiar?» pidiendo solo ese rasgo (más o menos).
+
 ## Hoja de perfiles (para que el avatar respete sus facciones)
-1. Sube sus fotos (la de frente y la de cuerpo) con el mismo truco.
+1. Sube su foto de cuerpo con el mismo truco. Usa como referencia el retrato aprobado (para la cara) y la foto de cuerpo (para su complexión).
 2. En el cuadro principal, en Ajustes elige **Imagen**, **Nano Banana Pro** y **9:16**. Agrega sus fotos como referencia.
 3. Prompt (mismo formato que la hoja modelo, una cuadrícula de 3×3):
 
@@ -56,7 +65,7 @@ El selector de archivos de la computadora no se puede usar desde aquí. Haz esto
 5. Descárgala a `avatar/hoja-perfiles.png`.
 
 ## Avatar (cierre del video)
-1. Usa como ingrediente la **hoja de perfiles** (ya está en el proyecto).
+1. Usa como ingredientes el **retrato aprobado** (cara) y la **hoja de perfiles** (cuerpo y ropa).
 2. En el cuadro principal del proyecto («¿Qué quieres crear?»), en Ajustes elige:
    - Video;
    - **Ingredientes**;
