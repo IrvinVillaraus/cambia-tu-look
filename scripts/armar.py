@@ -44,5 +44,6 @@ if av.exists():
 
 lista = tmp / "lista.txt"
 lista.write_text("".join(f"file '{p}'\n" for p in piezas))
-ff("-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(proy / "final.mp4"))
+ff("-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(tmp / "unido.mp4"))
+ff("-i", str(tmp / "unido.mp4"), "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-ar", "48000", str(proy / "final.mp4"))
 print(f"Listo: {proy / 'final.mp4'} ({len(piezas)} piezas)")
