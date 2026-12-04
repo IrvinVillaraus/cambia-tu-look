@@ -35,7 +35,8 @@ def instalar_medidor():
         print("   Falta Python 3.9 a 3.12 para el medidor de rasgos: " + ("winget install -e --id Python.Python.3.12" if WIN else "brew install python@3.12"))
         return
     subprocess.run(py + ["-m", "venv", str(VENV)], check=True)
-    subprocess.run([str(PYV), "-m", "pip", "install", "-q", "mediapipe==0.10.14", "opencv-python-headless"], check=True)
+    subprocess.run([str(PYV), "-m", "pip", "install", "-q", "--upgrade", "pip"], check=True)
+    subprocess.run([str(PYV), "-m", "pip", "install", "-q", "mediapipe>=0.10.14,<0.10.22", "opencv-python-headless<4.11"], check=True)
 
 
 revisiones = [
