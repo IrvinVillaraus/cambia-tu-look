@@ -63,7 +63,9 @@ El selector de archivos de la computadora no se puede usar desde aquí. Haz esto
 3. Agrega la hoja de perfiles como ingrediente.
 4. Prompt:
 
-   > La mujer de la hoja de perfiles, con {ROPA} y {FONDO}, mira a la cámara y dice en español latino, con tono cálido y sonriente: «{TEXTO DEL CIERRE}». Plano medio, cámara fija, luz suave. Conserva exactamente sus facciones de la hoja.
+   > La mujer de la hoja de perfiles, con {ROPA} y {FONDO}, mira a la cámara y dice en español latino, con tono cálido y sonriente: «{TEXTO DEL CIERRE}». Plano medio, cámara fija, luz suave. Conserva exactamente sus facciones de la hoja. Sin subtítulos, sin texto ni letras en pantalla.
 
-5. Máximo 10 s en el plan gratis: el texto debe tener unas 20 palabras.
+5. Duración de 8 s: el texto debe tener unas 15 palabras. En el plan gratis el máximo es de 10 s.
+   - Sin nombres de marcas en lo que dice: «No se pudo generar el audio» suele salir con nombres como Claude o Flow.
+   - Flow devuelve los créditos si falla. Reintenta una sola vez con la frase más corta.
 6. Descárgalo a `avatar/avatar-flow.mp4`. La voz que trae se reemplaza con la suya con el Voice Changer de ElevenLabs (SKILL.md, sección 4).
