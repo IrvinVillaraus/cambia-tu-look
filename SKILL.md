@@ -86,7 +86,7 @@ Corre `doctor.py --fix`. Por cada ❌ explícale en una línea qué es y resuél
 ## 4 · Su avatar con su voz clonada
 
 1. Clona su voz con `voz.py clonar` y su audio, solo la primera vez. Si ya existe `ELEVENLABS_VOICE_ID` en `.env`, sáltalo.
-2. **Hoja de perfiles** (`references/flow.md`, «Hoja de perfiles»): con sus 3 fotos, Nano Banana en Flow arma una sola imagen con 4 vistas de su cara (frente, tres cuartos izquierda, tres cuartos derecha y perfil), ya con la ropa del look que eligió. Enséñasela y espera su OK. Si no se parece, se repite: las imágenes no gastan créditos. Guárdala en `avatar/hoja-perfiles.png`.
+2. **Hoja de perfiles** (`references/flow.md`, «Hoja de perfiles»): con sus 3 fotos, Nano Banana en Flow arma una sola imagen vertical de 3×3 con 9 vistas de su cara (3 expresiones de frente: seria, sonriendo y hablando; y 6 ángulos: tres cuartos, perfil y cabeza un poco abajo), ya con la ropa del look que eligió. Enséñasela y espera su OK. Si no se parece, se repite: las imágenes no gastan créditos. Guárdala en `avatar/hoja-perfiles.png`.
 3. **Flow genera el avatar con la hoja como ingrediente** (`references/flow.md`, «Avatar»): ella dice el texto del cierre con el mismo look y fondo. Descárgalo a `avatar/avatar-flow.mp4`.
 4. Corre `voz.py cambiar`.
    - Pone su voz clonada con los mismos tiempos, así la boca coincide.

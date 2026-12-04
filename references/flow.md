@@ -36,10 +36,15 @@ El selector de archivos de la computadora no se puede usar desde aquí. Haz esto
 
 ## Hoja de perfiles (para que el avatar respete sus facciones)
 1. Sube sus 3 fotos con el mismo truco.
-2. En el cuadro principal, en Ajustes elige **Imagen**, **Nano Banana Pro** y 16:9. Agrega las 3 fotos como referencia.
-3. Prompt:
+2. En el cuadro principal, en Ajustes elige **Imagen**, **Nano Banana Pro** y **9:16**. Agrega las 3 fotos como referencia.
+3. Prompt (mismo formato que la hoja modelo, una cuadrícula de 3×3):
 
-   > Hoja de personaje de esta misma mujer, fotorrealista, en 4 vistas en una fila sobre fondo gris claro liso: de frente, tres cuartos a la izquierda, tres cuartos a la derecha y perfil. Del pecho para arriba, con {ROPA}{y peinado {PEINADO}, si lo eligió}. Conserva exactamente sus facciones, su tono de piel, sus ojos, su nariz, su boca y sus lunares. Luz suave de estudio, sin texto.
+   > Hoja de personaje fotorrealista de esta misma persona: una cuadrícula de 3 por 3 (9 fotos del pecho para arriba) sobre fondo gris claro liso de estudio, con la misma luz suave en todas, con {ROPA}{y peinado {PEINADO}, si lo eligió}.
+   > - Fila 1, de frente: seria, sonriendo con dientes y hablando con la boca entreabierta.
+   > - Fila 2: tres cuartos a la izquierda, casi perfil izquierdo y tres cuartos a la derecha.
+   > - Fila 3: perfil completo, de frente con la cabeza un poco abajo y media sonrisa, y de frente un poco girada a la derecha.
+   >
+   > Conserva exactamente sus facciones, su tono de piel, sus ojos, su nariz, su boca, sus lunares y sus lentes si los usa. Sin texto ni marcos.
 
 4. Las imágenes no gastan créditos. Si no se parece, repite cambiando una cosa a la vez.
 5. Descárgala a `avatar/hoja-perfiles.png`.
