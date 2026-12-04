@@ -106,6 +106,10 @@ Corre `doctor.py --fix`. Por cada ❌ explícale en una línea qué es y resuél
    4. Baja el audio a `avatar/voz-ella.mp3` y únelo:
       `ffmpeg -i avatar/avatar-flow.mp4 -i avatar/voz-ella.mp3 -map 0:v -map 1:a -c:v copy -shortest avatar/avatar-final.mp4`
    5. La voz conserva los tiempos, así que la boca coincide.
+   6. **Si suena apagada o triste:** el Voice Changer copia la emoción de la voz de Flow.
+      1. Genera la frase con su voz en ElevenLabs usando el modelo eleven_v4 y etiquetas de emoción, por ejemplo `[excited, cheerful]` o `[warm, upbeat]`.
+      2. Ubica dónde empieza cada frase en el audio de Flow con `silencedetect`.
+      3. Acomoda cada frase en su lugar con `atempo`. Que no quede más de 20 % más rápida o más lenta.
 
 ## 5 · Video final y revisión
 
