@@ -1,0 +1,102 @@
+---
+name: cambia-tu-look
+description: Cambia tu look (Una Mujer a la Vez). Toma el video que la alumna grabó en su casa y, con Google Flow, le cambia el fondo, la ropa y, si quiere, el peinado, conservando sus gestos y su voz. Arma el antes y después y lo cierra con su avatar hablando con su voz clonada en ElevenLabs. Úsalo cuando diga «cámbiame el look», «cámbiame la escena», «quiero grabar en otro lugar», «hazme mi avatar» o «como el video de la chica».
+---
+
+# Cambia tu look
+
+`<raíz>` es la carpeta de este archivo. Cada video vive en `proyectos/<AAAA-MM-DD-tema>/`, con las subcarpetas:
+- `crudo/`
+- `tramos/`
+- `flow/`
+- `avatar/`
+
+| Para | Comando (desde `<raíz>`) |
+|---|---|
+| Revisar e instalar | `python3 scripts/doctor.py --fix` (en Windows: `python scripts\doctor.py --fix`) |
+| Cortar su video en tramos | `python3 scripts/tramos.py proyectos/<p>/crudo/<video> proyectos/<p>/tramos` |
+| Clonar su voz | `python3 scripts/voz.py clonar proyectos/<p>/crudo/<audio> "<su nombre>"` |
+| Ponerle su voz al avatar | `python3 scripts/voz.py cambiar proyectos/<p>/avatar/avatar-flow.mp4 proyectos/<p>/avatar/avatar-final.mp4` |
+| Créditos de ElevenLabs | `python3 scripts/voz.py saldo` |
+| Video final | `python3 scripts/armar.py proyectos/<p>` |
+
+---
+
+## 1 · Revisar que tenga todo
+
+Corre `doctor.py --fix`. Por cada ❌ explícale en una línea qué es y resuélvelo con ella, un paso por mensaje:
+
+1. **ffmpeg y Chrome:** los instala `doctor.py`. Si pide contraseña, que la escriba ella.
+2. **Claude in Chrome:**
+   1. Instalar: https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn → Agregar a Chrome.
+   2. Fijarla con la pieza de rompecabezas → pin de Claude.
+   3. Iniciar sesión con su cuenta de Claude.
+   4. Pruébalo tú con `tabs_context_mcp`. Si responde, ✅.
+3. **Google Flow con su cuenta de Google:** abre https://labs.google/fx/tools/flow en su Chrome con `navigate`. Si pide iniciar sesión, que lo haga ella. Google regala 50 créditos al día.
+4. **ElevenLabs, para su voz clonada:**
+   1. Crear su cuenta: https://elevenlabs.io/app/sign-up.
+   2. Plan **Starter** (1 dólar el primer mes, luego 6 dólares; el clon de voz no viene en el plan gratis): https://elevenlabs.io/app/subscription. Lo paga ella.
+   3. Su llave: https://elevenlabs.io/app/settings/api-keys → Create API key → copiar.
+   4. Abre `.env` (`open .env`; en Windows `notepad .env`) para que la pegue en `ELEVENLABS_API_KEY=`. Nunca en el chat.
+   5. Vuelve a correr `doctor.py` hasta ver «Todo listo ✅».
+
+## 2 · Cuestionario con botones (AskUserQuestion, una pregunta a la vez)
+
+1. **Estilo:** Elegante · Ejecutiva · Casual chic · Glam.
+
+   | Estilo | Ropa | Fondo |
+   |---|---|---|
+   | Elegante | Blazer crema entallado, blusa de seda blanca, collar fino dorado | Sala moderna con librero, plantas y luz cálida de tarde |
+   | Ejecutiva | Traje sastre azul marino, blusa blanca | Oficina con ventanal y ciudad de día |
+   | Casual chic | Suéter fino color arena, aretes pequeños | Café bonito con luz natural |
+   | Glam | Top de satín con brillo, aretes largos | Terraza de noche con luces cálidas |
+
+   Puede escribir el suyo o mandar una foto de referencia.
+
+2. **Qué cambiar** (multiSelect): Fondo · Ropa · Peinado.
+   - Fondo y ropa vienen marcados.
+   - **El peinado solo se cambia si ella lo marca.**
+3. **Peinado** (solo si lo marcó): Trenzas · Ondas suaves · Lacio pulido · Chongo elegante.
+4. **Cómo se ve el final:**
+   - Tu original en grande y el nuevo look chico (por defecto).
+   - Al revés.
+   - Solo el nuevo look.
+5. **Pídele sus 4 recursos**, uno por mensaje. Que los arrastre al chat o a `proyectos/<p>/crudo/`:
+   1. Su video de 20 a 60 s: de frente, con buena luz, cara y torso visibles.
+   2. Un audio de 1 a 2 min hablando natural, para clonar su voz. Puede ser una nota de voz.
+   3. Una foto de frente, del pecho para arriba, para su avatar.
+   4. El texto del cierre: unas 20 palabras, lo que su avatar dirá al final. Si no lo tiene, escríbanlo juntas con su tono.
+
+## 3 · El cambio de look en Flow (automático, sigue `references/flow.md`)
+
+1. `tramos.py`: cortes de hasta 9.5 s en sus pausas.
+2. **Costo:** dile cuánto gasta y espera su «sí».
+   - 9 puntos por tramo en 360p.
+   - 27 puntos por tramo en 720p.
+   - Google regala 50 al día.
+   - Si no alcanza hoy, ofrécele hacer el resto mañana.
+3. Por cada tramo:
+   1. Súbelo a Flow.
+   2. Escribe el prompt con lo que eligió.
+   3. Genera con Omni 1.2 Flash.
+   4. Descárgalo en tamaño original a `flow/tramo-NN.mp4`.
+
+   Usa el mismo prompt en todos los tramos para que el look no cambie.
+
+## 4 · Su avatar con su voz clonada
+
+1. Clona su voz con `voz.py clonar` y su audio, solo la primera vez. Si ya existe `ELEVENLABS_VOICE_ID` en `.env`, sáltalo.
+2. **Flow genera el avatar a partir de su foto** (`references/flow.md`, «Avatar»): ella dice el texto del cierre, con el mismo look y fondo. Descárgalo a `avatar/avatar-flow.mp4`.
+3. Corre `voz.py cambiar`.
+   - Pone su voz clonada con los mismos tiempos, así la boca coincide.
+   - Antes de correrlo, dile el costo: unos 1,000 créditos de ElevenLabs por minuto (~170 por 10 s). Revisa su saldo con `voz.py saldo`.
+
+## 5 · Video final y revisión
+
+1. `armar.py proyectos/<p>` con la opción que eligió. El avatar queda al final.
+2. **Revisa antes de enseñarlo:** saca una hoja de cuadros (`ffmpeg -i final.mp4 -vf fps=1,scale=180:-1,tile=6x3 hoja.jpg`) y mírala.
+   - La cara sigue siendo ella. Flow a veces la afina un poco; si se nota mucho, ofrece repetir ese tramo.
+   - La boca coincide con la voz.
+   - No hay dedos, aretes ni letras deformes.
+   - El recuadro no tapa la cara.
+3. Ábrele `final.mp4`. Pregúntale si quiere otro estilo, solo una propuesta a la vez.

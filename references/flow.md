@@ -1,0 +1,50 @@
+# Google Flow con Claude in Chrome
+
+Usa su Chrome y su cuenta. Nunca escribas su contraseña. Una sola generación a la vez (x1).
+
+## Subir un archivo sin abrir el selector
+El selector de archivos de la computadora no se puede usar desde aquí. Haz esto:
+1. Abre su proyecto en Flow. Si no hay, crea uno con «Nuevo proyecto».
+2. Corre con `javascript_tool`, antes de hacer clic en Subir:
+   ```js
+   window.__oc=HTMLInputElement.prototype.click;
+   HTMLInputElement.prototype.click=function(){ if(this.type==='file'){ this.setAttribute('aria-label','subir archivo'); Object.assign(this.style,{display:'block',position:'fixed',top:'10px',left:'400px',width:'200px',height:'30px',zIndex:99999}); document.body.appendChild(this); return;} return window.__oc.call(this)}; 'ok'
+   ```
+3. Haz clic en el **+** de arriba a la derecha → **Subir**.
+4. `find` «subir archivo» → `file_upload` con la ruta del tramo o la foto.
+5. Restaura el clic normal: `HTMLInputElement.prototype.click=window.__oc`.
+6. Espera a que el archivo termine de procesarse; la miniatura deja de verse borrosa.
+
+## Cambio de look (un tramo)
+1. Abre el tramo subido (clic en su miniatura). Abajo dice «Describe cómo editar este video».
+2. Modelo: **Omni 1.2 Flash**.
+3. Resolución en 360p o 720p (Ajustes). Lee en pantalla cuántos puntos va a gastar.
+4. Escribe el prompt y envíalo con la flecha:
+
+   > Cambia su ropa por {ROPA}. Cambia el fondo por {FONDO}. {Si eligió peinado: Cambia su peinado a {PEINADO}.} Conserva exactamente su cara, {su cabello, si no cambia}, su boca, sus gestos, sus manos y sus movimientos; solo cambian {lo que eligió}.
+
+5. Tarda de 2 a 4 minutos. Revisa cada 30 s con una captura.
+6. **Si sale «No se ha podido generar este video»:**
+   - Flow devuelve los puntos.
+   - Reintenta una sola vez con el prompt más corto.
+   - Si vuelve a fallar, díselo.
+7. **Si el botón de enviar sale rojo** («No tienes saldo suficiente»):
+   - Baja a 360p.
+   - Si aun así no alcanza, se sigue mañana con los 50 puntos nuevos.
+8. **Descarga:** ícono de descarga arriba → «720p, tamaño original». El archivo cae en Descargas como `<nombre>_xxxx.mp4`; muévelo a `flow/tramo-NN.mp4`.
+9. **Tramo siguiente:** vuelve al proyecto (flecha ←) y repite con el siguiente tramo.
+
+## Avatar (cierre del video)
+1. Sube su foto con el mismo truco.
+2. En el cuadro principal del proyecto («¿Qué quieres crear?»), en Ajustes elige:
+   - Video;
+   - **Ingredientes**;
+   - 9:16;
+   - Omni 1.2 Flash.
+3. Agrega la foto como ingrediente.
+4. Prompt:
+
+   > La mujer de la foto, con {ROPA} y {FONDO}, mira a la cámara y dice en español latino, con tono cálido y sonriente: «{TEXTO DEL CIERRE}». Plano medio, cámara fija, luz suave. Conserva exactamente su cara.
+
+5. Máximo 10 s en el plan gratis: el texto debe tener unas 20 palabras.
+6. Descárgalo a `avatar/avatar-flow.mp4`. La voz que trae se reemplaza con la suya en `voz.py cambiar`.
