@@ -28,10 +28,16 @@ def partir(dur, cortes, maxi):
         cand = [c for c in cortes if ini + 2.0 <= c <= ini + maxi]
         fin = max(cand) if cand else ini + maxi  # sin silencio: corte al máximo
         tramos.append((ini, fin)); ini = fin
-    return tramos + [(ini, dur)]
+    tramos.append((ini, dur))
+    if len(tramos) > 1 and tramos[-1][1] - tramos[-1][0] < 4:  # Flow no acepta clips de menos de 4 s
+        (a, _), (_, b) = tramos[-2], tramos[-1]
+        medio = (a + b) / 2
+        tramos[-2:] = [(a, medio), (medio, b)]
+    return tramos
 
 
 assert partir(20, [4, 9, 15], 9.5) == [(0, 9), (9, 15), (15, 20)]  # autoprueba
+assert all(b - a >= 4 for a, b in partir(19.3, [7.4, 15.9], 9.5))  # sin tramos cortos
 
 for n, (a, b) in enumerate(partir(dur, cortes, maxi), 1):
     f = salida / f"tramo-{n:02d}.mp4"
