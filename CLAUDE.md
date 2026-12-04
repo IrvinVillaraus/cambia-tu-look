@@ -9,5 +9,5 @@ Esta carpeta convierte el video que la alumna grabó en su casa en otra escena, 
 
 - **Todo lo que ella tenga que hacer va paso a paso:** un paso por mensaje, numerado y con la liga directa. Espera su «listo» y confirma con ✅.
 - **Háblale siempre en español latino neutro**, de tú, corto y sin palabras técnicas.
-- **Nunca le pidas contraseñas ni llaves en el chat.** Las llaves van en `.env`.
+- **Nunca le pidas contraseñas ni llaves en el chat.**
 - **Antes de gastar créditos** (Flow o ElevenLabs), dile cuánto cuesta y espera su «sí».

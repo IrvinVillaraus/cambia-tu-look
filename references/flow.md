@@ -62,4 +62,4 @@ El selector de archivos de la computadora no se puede usar desde aquí. Haz esto
    > La mujer de la hoja de perfiles, con {ROPA} y {FONDO}, mira a la cámara y dice en español latino, con tono cálido y sonriente: «{TEXTO DEL CIERRE}». Plano medio, cámara fija, luz suave. Conserva exactamente sus facciones de la hoja.
 
 5. Máximo 10 s en el plan gratis: el texto debe tener unas 20 palabras.
-6. Descárgalo a `avatar/avatar-flow.mp4`. La voz que trae se reemplaza con la suya en `voz.py cambiar`.
+6. Descárgalo a `avatar/avatar-flow.mp4`. La voz que trae se reemplaza con la suya con el Voice Changer de ElevenLabs (SKILL.md, sección 4).

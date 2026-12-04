@@ -11,13 +11,12 @@ description: Cambia tu look (Una Mujer a la Vez). Toma el video que la alumna gr
 - `flow/`
 - `avatar/`
 
+No se usan llaves: ElevenLabs entra por su conector en Claude.
+
 | Para | Comando (desde `<raíz>`) |
 |---|---|
 | Revisar e instalar | `python3 scripts/doctor.py --fix` (en Windows: `python scripts\doctor.py --fix`) |
 | Cortar su video en tramos | `python3 scripts/tramos.py proyectos/<p>/crudo/<video> proyectos/<p>/tramos` |
-| Clonar su voz | `python3 scripts/voz.py clonar proyectos/<p>/crudo/<audio> "<su nombre>"` |
-| Ponerle su voz al avatar | `python3 scripts/voz.py cambiar proyectos/<p>/avatar/avatar-flow.mp4 proyectos/<p>/avatar/avatar-final.mp4` |
-| Créditos de ElevenLabs | `python3 scripts/voz.py saldo` |
 | Video final | `python3 scripts/armar.py proyectos/<p>` |
 
 ---
@@ -33,12 +32,11 @@ Corre `doctor.py --fix`. Por cada ❌ explícale en una línea qué es y resuél
    3. Iniciar sesión con su cuenta de Claude.
    4. Pruébalo tú con `tabs_context_mcp`. Si responde, ✅.
 3. **Google Flow con su cuenta de Google:** abre https://labs.google/fx/tools/flow en su Chrome con `navigate`. Si pide iniciar sesión, que lo haga ella. Google regala 50 créditos al día.
-4. **ElevenLabs, para su voz clonada:**
+4. **ElevenLabs, para su voz clonada (con el conector, sin llaves):**
    1. Crear su cuenta: https://elevenlabs.io/app/sign-up.
-   2. Plan **Starter** (1 dólar el primer mes, luego 6 dólares; el clon de voz no viene en el plan gratis): https://elevenlabs.io/app/subscription. Lo paga ella.
-   3. Su llave: https://elevenlabs.io/app/settings/api-keys → Create API key → copiar.
-   4. Abre `.env` (`open .env`; en Windows `notepad .env`) para que la pegue en `ELEVENLABS_API_KEY=`. Nunca en el chat.
-   5. Vuelve a correr `doctor.py` hasta ver «Todo listo ✅».
+   2. Plan **Starter**: 1 dólar el primer mes, luego 6 dólares. El clon de voz no viene en el plan gratis. Página: https://elevenlabs.io/app/subscription. Lo paga ella.
+   3. En Claude: **Configuración → Conectores → busca «ElevenLabs» → Conectar** → inicia sesión con su cuenta → Permitir.
+   4. Pruébalo tú listando sus voces con el conector. Si responde, ✅.
 
 ## 2 · Cuestionario con botones (AskUserQuestion, una pregunta a la vez)
 
@@ -85,12 +83,25 @@ Corre `doctor.py --fix`. Por cada ❌ explícale en una línea qué es y resuél
 
 ## 4 · Su avatar con su voz clonada
 
-1. Clona su voz con `voz.py clonar` y su audio, solo la primera vez. Si ya existe `ELEVENLABS_VOICE_ID` en `.env`, sáltalo.
-2. **Hoja de perfiles** (`references/flow.md`, «Hoja de perfiles»): con su foto, Nano Banana en Flow arma una sola imagen vertical de 3×3 con 9 vistas de su cara (3 expresiones de frente: seria, sonriendo y hablando; y 6 ángulos: tres cuartos, perfil y cabeza un poco abajo), ya con la ropa del look que eligió. Enséñasela y espera su OK. Si no se parece, se repite: las imágenes no gastan créditos. Guárdala en `avatar/hoja-perfiles.png`.
-3. **Flow genera el avatar con la hoja como ingrediente** (`references/flow.md`, «Avatar»): ella dice el texto del cierre con el mismo look y fondo. Descárgalo a `avatar/avatar-flow.mp4`.
-4. Corre `voz.py cambiar`.
-   - Pone su voz clonada con los mismos tiempos, así la boca coincide.
-   - Antes de correrlo, dile el costo: unos 1,000 créditos de ElevenLabs por minuto (~170 por 10 s). Revisa su saldo con `voz.py saldo`.
+1. **Clona su voz con el conector de ElevenLabs**, solo la primera vez:
+   - Sube su audio y crea la voz «<su nombre>».
+   - Guarda el voice_id en `proyectos/voz.txt`.
+   - Si ya existe, sáltalo.
+2. **Hoja de perfiles** (`references/flow.md`, «Hoja de perfiles»):
+   - Con su foto, Nano Banana en Flow arma una sola imagen vertical de 3×3 con 9 vistas de su cara: 3 expresiones de frente (seria, sonriendo y hablando) y 6 ángulos (tres cuartos, perfil y cabeza un poco abajo).
+   - Sale ya con la ropa del look que eligió.
+   - Enséñasela y espera su OK. Si no se parece, se repite; las imágenes no gastan créditos.
+   - Guárdala en `avatar/hoja-perfiles.png`.
+3. **Flow genera el avatar con la hoja como ingrediente** (`references/flow.md`, «Avatar»):
+   - Ella dice el texto del cierre, con el mismo look y fondo.
+   - Descárgalo a `avatar/avatar-flow.mp4`.
+4. **Su voz en el avatar, con el conector de ElevenLabs:**
+   1. Saca el audio: `ffmpeg -i avatar/avatar-flow.mp4 -vn avatar/voz-flow.mp3`.
+   2. En un flow de ElevenLabs, súbelo y conéctalo a un nodo **Voice Changer** con su voice_id.
+   3. Antes de correrlo, dile el costo: el conector lo da con `estimate_only`. Son unos 170 créditos por 10 s.
+   4. Baja el audio a `avatar/voz-ella.mp3` y únelo:
+      `ffmpeg -i avatar/avatar-flow.mp4 -i avatar/voz-ella.mp3 -map 0:v -map 1:a -c:v copy -shortest avatar/avatar-final.mp4`
+   5. La voz conserva los tiempos, así que la boca coincide.
 
 ## 5 · Video final y revisión
 
