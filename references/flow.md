@@ -39,8 +39,8 @@ El selector de archivos de la computadora no se puede usar desde aquí. Haz esto
 9. **Tramo siguiente:** vuelve al proyecto (flecha ←) y repite con el siguiente tramo.
 
 ## Hoja de perfiles (para que el avatar respete sus facciones)
-1. Sube su foto de frente con el mismo truco.
-2. En el cuadro principal, en Ajustes elige **Imagen**, **Nano Banana Pro** y **9:16**. Agrega su foto como referencia.
+1. Sube sus fotos (la de frente y la de cuerpo) con el mismo truco.
+2. En el cuadro principal, en Ajustes elige **Imagen**, **Nano Banana Pro** y **9:16**. Agrega sus fotos como referencia.
 3. Prompt (mismo formato que la hoja modelo, una cuadrícula de 3×3):
 
    > Hoja de personaje fotorrealista de esta misma persona: una cuadrícula de 3 por 3 (9 fotos del pecho para arriba) sobre fondo gris claro liso de estudio, con la misma luz suave en todas, con {ROPA}{y peinado {PEINADO}, si lo eligió}.
@@ -48,7 +48,9 @@ El selector de archivos de la computadora no se puede usar desde aquí. Haz esto
    > - Fila 2: tres cuartos a la izquierda, casi perfil izquierdo y tres cuartos a la derecha.
    > - Fila 3: perfil completo, de frente con la cabeza un poco abajo y media sonrisa, y de frente un poco girada a la derecha.
    >
-   > Conserva exactamente sus facciones, su tono de piel, sus ojos, su nariz, su boca, sus lunares y sus lentes si los usa. Sin texto ni marcos.
+   > Es una mujer de {EDAD} años, mide {ESTATURA} y tiene complexión {COMPLEXIÓN}: conserva exactamente su cuerpo, sus hombros, su cuello, sus mejillas y el tamaño de su cara. No la adelgaces, no la hagas más pequeña ni más joven. Conserva exactamente sus facciones, su tono de piel, sus ojos, su nariz, su boca, sus lunares y sus lentes si los usa. Sin texto ni marcos.
+   >
+   > Revisa la hoja contra sus fotos antes de enseñársela: cara, cuello, hombros y complexión deben ser los suyos. Si se ve más delgada o más pequeña, repítela.
 
 4. Las imágenes no gastan créditos. Si no se parece, repite cambiando una cosa a la vez.
 5. Descárgala a `avatar/hoja-perfiles.png`.
@@ -63,7 +65,7 @@ El selector de archivos de la computadora no se puede usar desde aquí. Haz esto
 3. Agrega la hoja de perfiles como ingrediente.
 4. Prompt:
 
-   > La mujer de la hoja de perfiles, con {ROPA} y {FONDO}, mira a la cámara y dice en español latino, con tono cálido y sonriente: «{TEXTO DEL CIERRE}». Plano medio, cámara fija, luz suave. Conserva exactamente sus facciones de la hoja. Sin subtítulos, sin texto ni letras en pantalla.
+   > La mujer de la hoja de perfiles ({EDAD} años, {ESTATURA}, complexión {COMPLEXIÓN}; conserva su cuerpo y su cara tal cual, sin adelgazarla), con {ROPA} y {FONDO}, mira a la cámara y dice en español latino, con tono cálido y sonriente: «{TEXTO DEL CIERRE}». Plano medio, cámara fija, luz suave. Conserva exactamente sus facciones de la hoja. Sin subtítulos, sin texto ni letras en pantalla.
 
 5. Duración de 8 s: el texto debe tener unas 15 palabras. En el plan gratis el máximo es de 10 s.
    - Sin nombres de marcas en lo que dice: «No se pudo generar el audio» suele salir con nombres como Claude o Flow.

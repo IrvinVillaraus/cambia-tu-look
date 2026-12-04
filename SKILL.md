@@ -62,7 +62,11 @@ Corre `doctor.py --fix`. Por cada ❌ explícale en una línea qué es y resuél
 5. **Pídele sus 4 recursos**, uno por mensaje. Que los arrastre al chat o a `proyectos/<p>/crudo/`:
    1. Su video de 20 a 60 s: de frente, con buena luz, cara y torso visibles.
    2. Un audio de 1 a 2 min hablando natural, para clonar su voz. Puede ser una nota de voz.
-   3. **Una foto de frente** (del pecho para arriba, con buena luz, sin lentes de sol). Con ella se arma su hoja de perfiles, para que su avatar respete sus facciones.
+   3. **Fotos para su hoja de perfiles:**
+      - una de frente, del pecho para arriba;
+      - una de medio cuerpo o de cuerpo completo, donde se vea su complexión;
+      - con buena luz y sin lentes de sol.
+      Pregúntale también su estatura, su complexión y su edad. Son para que el avatar sea ella tal cual, sin adelgazarla ni hacerla más pequeña.
    4. El texto del cierre: unas 20 palabras, lo que su avatar dirá al final. Si no lo tiene, escríbanlo juntas con su tono.
 
 ## 3 · El cambio de look en Flow (automático, sigue `references/flow.md`)
