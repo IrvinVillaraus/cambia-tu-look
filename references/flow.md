@@ -34,17 +34,27 @@ El selector de archivos de la computadora no se puede usar desde aquí. Haz esto
 8. **Descarga:** ícono de descarga arriba → «720p, tamaño original». El archivo cae en Descargas como `<nombre>_xxxx.mp4`; muévelo a `flow/tramo-NN.mp4`.
 9. **Tramo siguiente:** vuelve al proyecto (flecha ←) y repite con el siguiente tramo.
 
+## Hoja de perfiles (para que el avatar respete sus facciones)
+1. Sube sus 3 fotos con el mismo truco.
+2. En el cuadro principal, en Ajustes elige **Imagen**, **Nano Banana Pro** y 16:9. Agrega las 3 fotos como referencia.
+3. Prompt:
+
+   > Hoja de personaje de esta misma mujer, fotorrealista, en 4 vistas en una fila sobre fondo gris claro liso: de frente, tres cuartos a la izquierda, tres cuartos a la derecha y perfil. Del pecho para arriba, con {ROPA}{y peinado {PEINADO}, si lo eligió}. Conserva exactamente sus facciones, su tono de piel, sus ojos, su nariz, su boca y sus lunares. Luz suave de estudio, sin texto.
+
+4. Las imágenes no gastan créditos. Si no se parece, repite cambiando una cosa a la vez.
+5. Descárgala a `avatar/hoja-perfiles.png`.
+
 ## Avatar (cierre del video)
-1. Sube su foto con el mismo truco.
+1. Usa como ingrediente la **hoja de perfiles** (ya está en el proyecto).
 2. En el cuadro principal del proyecto («¿Qué quieres crear?»), en Ajustes elige:
    - Video;
    - **Ingredientes**;
    - 9:16;
    - Omni 1.2 Flash.
-3. Agrega la foto como ingrediente.
+3. Agrega la hoja de perfiles como ingrediente.
 4. Prompt:
 
-   > La mujer de la foto, con {ROPA} y {FONDO}, mira a la cámara y dice en español latino, con tono cálido y sonriente: «{TEXTO DEL CIERRE}». Plano medio, cámara fija, luz suave. Conserva exactamente su cara.
+   > La mujer de la hoja de perfiles, con {ROPA} y {FONDO}, mira a la cámara y dice en español latino, con tono cálido y sonriente: «{TEXTO DEL CIERRE}». Plano medio, cámara fija, luz suave. Conserva exactamente sus facciones de la hoja.
 
 5. Máximo 10 s en el plan gratis: el texto debe tener unas 20 palabras.
 6. Descárgalo a `avatar/avatar-flow.mp4`. La voz que trae se reemplaza con la suya en `voz.py cambiar`.
