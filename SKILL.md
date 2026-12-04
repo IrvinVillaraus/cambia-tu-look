@@ -64,7 +64,7 @@ Corre `doctor.py --fix`. Por cada ❌ explícale en una línea qué es y resuél
 5. **Pídele sus 4 recursos**, uno por mensaje. Que los arrastre al chat o a `proyectos/<p>/crudo/`:
    1. Su video de 20 a 60 s: de frente, con buena luz, cara y torso visibles.
    2. Un audio de 1 a 2 min hablando natural, para clonar su voz. Puede ser una nota de voz.
-   3. **3 fotos para su hoja de perfiles** (del pecho para arriba, misma luz, sin lentes de sol): de frente, de tres cuartos hacia la izquierda y de tres cuartos hacia la derecha. Con estas fotos su avatar respeta sus facciones.
+   3. **Una foto de frente** (del pecho para arriba, con buena luz, sin lentes de sol). Con ella se arma su hoja de perfiles, para que su avatar respete sus facciones.
    4. El texto del cierre: unas 20 palabras, lo que su avatar dirá al final. Si no lo tiene, escríbanlo juntas con su tono.
 
 ## 3 · El cambio de look en Flow (automático, sigue `references/flow.md`)
@@ -86,7 +86,7 @@ Corre `doctor.py --fix`. Por cada ❌ explícale en una línea qué es y resuél
 ## 4 · Su avatar con su voz clonada
 
 1. Clona su voz con `voz.py clonar` y su audio, solo la primera vez. Si ya existe `ELEVENLABS_VOICE_ID` en `.env`, sáltalo.
-2. **Hoja de perfiles** (`references/flow.md`, «Hoja de perfiles»): con sus 3 fotos, Nano Banana en Flow arma una sola imagen vertical de 3×3 con 9 vistas de su cara (3 expresiones de frente: seria, sonriendo y hablando; y 6 ángulos: tres cuartos, perfil y cabeza un poco abajo), ya con la ropa del look que eligió. Enséñasela y espera su OK. Si no se parece, se repite: las imágenes no gastan créditos. Guárdala en `avatar/hoja-perfiles.png`.
+2. **Hoja de perfiles** (`references/flow.md`, «Hoja de perfiles»): con su foto, Nano Banana en Flow arma una sola imagen vertical de 3×3 con 9 vistas de su cara (3 expresiones de frente: seria, sonriendo y hablando; y 6 ángulos: tres cuartos, perfil y cabeza un poco abajo), ya con la ropa del look que eligió. Enséñasela y espera su OK. Si no se parece, se repite: las imágenes no gastan créditos. Guárdala en `avatar/hoja-perfiles.png`.
 3. **Flow genera el avatar con la hoja como ingrediente** (`references/flow.md`, «Avatar»): ella dice el texto del cierre con el mismo look y fondo. Descárgalo a `avatar/avatar-flow.mp4`.
 4. Corre `voz.py cambiar`.
    - Pone su voz clonada con los mismos tiempos, así la boca coincide.

@@ -35,8 +35,8 @@ El selector de archivos de la computadora no se puede usar desde aquí. Haz esto
 9. **Tramo siguiente:** vuelve al proyecto (flecha ←) y repite con el siguiente tramo.
 
 ## Hoja de perfiles (para que el avatar respete sus facciones)
-1. Sube sus 3 fotos con el mismo truco.
-2. En el cuadro principal, en Ajustes elige **Imagen**, **Nano Banana Pro** y **9:16**. Agrega las 3 fotos como referencia.
+1. Sube su foto de frente con el mismo truco.
+2. En el cuadro principal, en Ajustes elige **Imagen**, **Nano Banana Pro** y **9:16**. Agrega su foto como referencia.
 3. Prompt (mismo formato que la hoja modelo, una cuadrícula de 3×3):
 
    > Hoja de personaje fotorrealista de esta misma persona: una cuadrícula de 3 por 3 (9 fotos del pecho para arriba) sobre fondo gris claro liso de estudio, con la misma luz suave en todas, con {ROPA}{y peinado {PEINADO}, si lo eligió}.
