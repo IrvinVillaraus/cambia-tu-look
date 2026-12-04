@@ -11,14 +11,18 @@ El selector de archivos de la computadora no se puede usar desde aquí. Haz esto
    HTMLInputElement.prototype.click=function(){ if(this.type==='file'){ this.setAttribute('aria-label','subir archivo'); Object.assign(this.style,{display:'block',position:'fixed',top:'10px',left:'400px',width:'200px',height:'30px',zIndex:99999}); document.body.appendChild(this); return;} return window.__oc.call(this)}; 'ok'
    ```
 3. Haz clic en el **+** de arriba a la derecha → **Subir**.
-4. `find` «subir archivo» → `file_upload` con la ruta del tramo o la foto.
+4. `find` «subir archivo» → `file_upload` con todas las rutas juntas (tramos y foto en una sola subida).
+   - La primera vez, Flow muestra «Derechos para usar este video». Que **ella** toque «Acepto»: es su contenido.
 5. Restaura el clic normal: `HTMLInputElement.prototype.click=window.__oc`.
 6. Espera a que el archivo termine de procesarse; la miniatura deja de verse borrosa.
 
 ## Cambio de look (un tramo)
 1. Abre el tramo subido (clic en su miniatura). Abajo dice «Describe cómo editar este video».
 2. Modelo: **Omni 1.2 Flash**.
-3. Resolución en 360p o 720p (Ajustes). Lee en pantalla cuántos puntos va a gastar.
+3. Lee el costo en el menú del modelo («La generación consumirá N puntos»).
+   - La edición sale en 720p: unos 3 puntos por segundo (8.5 s = 24 puntos).
+   - El 360p cuesta un tercio, pero Flow solo deja elegirlo desde «Ajustes» cuando aparece el aviso de saldo.
+   - Con 50 puntos al día alcanzan unos 16 s en 720p. Planea los tramos de hoy y deja el resto y el avatar para mañana.
 4. Escribe el prompt y envíalo con la flecha:
 
    > Cambia su ropa por {ROPA}. Cambia el fondo por {FONDO}. {Si eligió peinado: Cambia su peinado a {PEINADO}.} Conserva exactamente su cara, {su cabello, si no cambia}, su boca, sus gestos, sus manos y sus movimientos; solo cambian {lo que eligió}.
